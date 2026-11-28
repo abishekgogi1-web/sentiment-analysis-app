@@ -1,0 +1,123 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 3rem 1rem;
+}
+
+.container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 640px;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  height: fit-content;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+header h1 {
+  font-size: 1.85rem;
+  color: #0f172a;
+  margin-bottom: 0.35rem;
+}
+
+header p {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+  resize: vertical;
+  margin-bottom: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+textarea:focus {
+  border-color: #2563eb;
+}
+
+button {
+  width: 100%;
+  padding: 0.85rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+.result-card {
+  margin-top: 1.75rem;
+  padding: 1.25rem;
+  border-radius: 8px;
+  border-left: 5px solid;
+}
+
+.result-card.positive {
+  background-color: #ecfdf5;
+  border-color: #10b981;
+}
+
+.result-card.negative {
+  background-color: #fef2f2;
+  border-color: #ef4444;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.badge {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.positive .badge { color: #047857; }
+.negative .badge { color: #b91c1c; }
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: var(--confidence, 0%);
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.positive .progress-fill { background-color: #10b981; }
+.negative .progress-fill { background-color: #ef4444; }

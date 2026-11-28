@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentiment Analysis Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Review Sentiment Analyzer</h1>
+      <p>Powered by TensorFlow Bidirectional LSTM &amp; Flask</p>
+    </header>
+
+    <form method="POST" action="/">
+      <textarea
+        name="review"
+        rows="5"
+        placeholder="Paste or type a product or movie review here..."
+        required
+      >{{ review_text }}</textarea>
+      <button type="submit">Analyze Sentiment</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result-card {{ 'positive' if prediction == 'Positive' else 'negative' }}">
+      <div class="result-header">
+        <span class="badge">{{ prediction }}</span>
+        <span class="confidence">Confidence: <strong>{{ confidence }}%</strong></span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="--confidence: {{ confidence }}%;"></div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
